@@ -1,0 +1,138 @@
+Practical 8 – Single-Area OSPFv2
+Aim: To configure dynamic routing using Single-Area OSPFv2 in Cisco Packet Tracer and establish communication between two PCs.
+Step 1: Create topology
+Add:
+- 3 Routers (2911)
+- 2 PCs
+Connect in this order:
+
+PC0 → Router2 → Router3 → Router4 → PC1
+
+Use Copper Straight-Through cables.
+Step 2: Assign PC IP addresses
+PC → Desktop → IP Configuration → Static.
+Device	IP address	Subnet mask	Gateway
+PC0	192.168.1.10	255.255.255.0	192.168.1.1
+PC1	192.168.2.10	255.255.255.0	192.168.2.1
+
+Step 3: Configure Router2 (Left)
+Open Router2 → CLI.
+enable
+configure terminal
+
+interface gigabitethernet 0/0
+ip address 192.168.1.1 255.255.255.0
+no shutdown
+exit
+
+interface gigabitethernet 0/1
+ip address 10.0.0.1 255.255.255.252
+no shutdown
+exit
+
+
+Step 4: Configure Router3 (Middle)
+Open Router3 → CLI.
+enable
+configure terminal
+
+interface gigabitethernet 0/0
+ip address 10.0.0.2 255.255.255.252
+no shutdown
+exit
+
+interface gigabitethernet 0/1
+ip address 10.0.0.5 255.255.255.252
+no shutdown
+exit
+
+
+Step 5: Configure Router4 (Right)
+Open Router4 → CLI.
+enable
+configure terminal
+
+interface gigabitethernet 0/0
+ip address 10.0.0.6 255.255.255.252
+no shutdown
+exit
+
+interface gigabitethernet 0/1
+ip address 192.168.2.1 255.255.255.0
+no shutdown
+exit
+
+
+Step 6: Configure OSPF on Router2
+enable
+configure terminal
+router ospf 1
+network 192.168.1.0 0.0.0.255 area 0
+network 10.0.0.0 0.0.0.3 area 0
+exit
+
+
+Step 7: Configure OSPF on Router3
+enable
+configure terminal
+router ospf 1
+network 10.0.0.0 0.0.0.3 area 0
+network 10.0.0.4 0.0.0.3 area 0
+exit
+
+
+Step 8: Configure OSPF on Router4
+enable
+configure terminal
+router ospf 1
+network 10.0.0.4 0.0.0.3 area 0
+network 192.168.2.0 0.0.0.255 area 0
+exit
+
+
+Step 9: Verify routing
+On Router2 CLI, enter:
+do show ip route
+
+
+Look for routes marked with O.
+
+To check OSPF neighbors:
+do show ip ospf neighbor
+
+
+Step 10: Test connectivity
+Open PC0 → Desktop → Command Prompt.
+
+Enter:
+ping 192.168.2.10
+
+
+Expected output
+Packets: Sent = 4
+Received = 4
+Lost = 0
+
+
+Step 11: Save the file
+File → Save As → OSPF_Practical.pkt
+
+Quick revision for your lab exam
+Memorise this sequence:
+OSPF – 10 steps to remember
+1. Place 3 routers and 2 PCs.
+2. Connect all devices.
+3. Assign IP addresses to PCs.
+4. Configure Router2 interfaces.
+5. Configure Router3 interfaces.
+6. Configure Router4 interfaces.
+7. Enable OSPF on all routers.
+8. Use Area 0.
+9. Check routing table using show ip route.
+10. Test using ping.
+
+Three commands you must remember:
+Command	Purpose
+no shutdown	Activates interface
+router ospf 1	Enables OSPF
+network ... area 0	Advertises network in OSPF

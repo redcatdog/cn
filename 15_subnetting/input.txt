@@ -1,0 +1,154 @@
+Practical 15: Implement Subnetting and Test IP Addressing Schemes
+Aim: To divide a network into smaller subnets, assign IP addresses and test communication using Cisco Packet Tracer.
+Step 1: Add devices in Packet Tracer
+Add the following devices:
+- 1 Router (2911)
+- 2 Switches (2960)
+- 4 PCs
+Step 2: Connect the devices
+Select Copper Straight-Through cable.
+
+Connect like this:
+Connection	Port
+Router G0/0 → Switch0	Fa0/1
+Router G0/1 → Switch1	Fa0/1
+PC0 → Switch0	Fa0/2
+PC1 → Switch0	Fa0/3
+PC2 → Switch1	Fa0/2
+PC3 → Switch1	Fa0/3
+
+Step 3: Divide the network into subnets
+Original network:
+
+192.168.10.0/24
+
+Divide it into two subnets using /26.
+Subnet	Network address	Subnet mask
+Subnet 1	192.168.10.0	255.255.255.192
+Subnet 2	192.168.10.64	255.255.255.192
+
+Each subnet supports 62 usable host addresses.
+Step 4: Configure Router0
+Click Router0 → CLI.
+
+Press Enter and type:
+enable
+configure terminal
+
+interface gigabitethernet 0/0
+ip address 192.168.10.1 255.255.255.192
+no shutdown
+exit
+
+interface gigabitethernet 0/1
+ip address 192.168.10.65 255.255.255.192
+no shutdown
+exit
+
+
+- G0/0 is the gateway for Subnet 1.
+- G0/1 is the gateway for Subnet 2.
+- no shutdown activates the router interfaces.
+Step 5: Configure PC IP addresses
+For each PC, click:
+
+PC → Desktop → IP Configuration → Static
+
+Enter these addresses:
+PC	IPv4 Address	Subnet Mask	Default Gateway
+PC0	192.168.10.2	255.255.255.192	192.168.10.1
+PC1	192.168.10.3	255.255.255.192	192.168.10.1
+PC2	192.168.10.66	255.255.255.192	192.168.10.65
+PC3	192.168.10.67	255.255.255.192	192.168.10.65
+
+Remember:
+- PC0 and PC1 belong to Subnet 1.
+- PC2 and PC3 belong to Subnet 2.
+- PCs in the same subnet use the same gateway.
+Step 6: Test connectivity using ping
+Click PC0 → Desktop → Command Prompt.
+
+Type:
+ping 192.168.10.66
+
+
+This tests communication between PC0 and PC2.
+
+Now type:
+ping 192.168.10.67
+
+
+This tests communication between PC0 and PC3.
+Expected result
+Packets: Sent = 4
+Received = 4
+Lost = 0
+
+
+The first ping may sometimes fail because ARP is resolving the MAC address. Repeat the command to verify.
+Step 7: Verify IP configuration
+On PC0, open Command Prompt and type:
+ipconfig
+
+
+Check the IP address, subnet mask and default gateway.
+
+On Router0 CLI, type:
+show ip interface brief
+
+
+Check that both interfaces show up/up.
+Step 8: Save the Packet Tracer file
+1. Click File.
+2. Select Save As.
+3. Enter Subnetting_Practical.pkt.
+4. Click Save.
+
+Important viva questions
+1. What is subnetting?
+
+Dividing one large network into smaller networks.
+
+2. What is a subnet mask?
+
+It identifies the network portion and host portion of an IP address.
+
+3. What is /26?
+
+It means 26 bits are used for the network portion.
+
+4. How many usable hosts are available in /26?
+
+62 usable hosts.
+
+5. What is a default gateway?
+
+It is the router address used to communicate with other networks.
+
+6. Which command is used to test connectivity?
+
+ping
+
+7. What does no shutdown do?
+
+It activates a router interface.
+
+8. Which command displays IP configuration?
+
+ipconfig
+
+9. Which command displays router interface status?
+
+show ip interface brief
+
+Quick steps to memorise before the exam
+1. Add 1 router, 2 switches and 4 PCs.
+2. Connect devices using Copper Straight-Through cables.
+3. Divide 192.168.10.0/24 into two /26 subnets.
+4. Configure router interface IP addresses.
+5. Activate interfaces using no shutdown.
+6. Assign IP addresses and subnet masks to PCs.
+7. Configure default gateways.
+8. Test communication using ping.
+9. Verify using ipconfig and show ip interface brief.
+10. Save the Packet Tracer file.

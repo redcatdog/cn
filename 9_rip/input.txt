@@ -1,0 +1,164 @@
+Assignment 9 – Dynamic Routing Deployment via RIP
+Aim: To configure Dynamic Routing using RIP (Routing Information Protocol) in Cisco Packet Tracer and test communication between two PCs.
+Step 1: Add devices
+Open Cisco Packet Tracer and add:
+Device	Model	Quantity
+Router	2911	3
+PC	PC-PT	2
+
+Step 2: Connect devices
+Use Copper Straight-Through cables.
+
+
+
+
+
+
+
+
+lmsspada.kemdiktisaintek.go.id
+
+
+Connect in this order:
+From	Port	To	Port
+PC0	Fa0	Router0	G0/0
+Router0	G0/1	Router1	G0/0
+Router1	G0/1	Router2	G0/0
+Router2	G0/1	PC1	Fa0
+
+Wait for green connection indicators.
+Step 3: Assign IP addresses to PCs
+Go to PC → Desktop → IP Configuration → Static.
+
+PC0
+Field	Value
+IP Address	192.168.1.10
+Subnet Mask	255.255.255.0
+Default Gateway	192.168.1.1
+
+PC1
+Field	Value
+IP Address	192.168.2.10
+Subnet Mask	255.255.255.0
+Default Gateway	192.168.2.1
+
+Step 4: Configure Router0 (Left)
+Click Router0 → CLI.
+
+Enter all commands:
+enable
+configure terminal
+
+interface gigabitethernet 0/0
+ip address 192.168.1.1 255.255.255.0
+no shutdown
+exit
+
+interface gigabitethernet 0/1
+ip address 10.0.0.1 255.255.255.252
+no shutdown
+exit
+
+
+Step 5: Configure Router1 (Middle)
+Click Router1 → CLI.
+enable
+configure terminal
+
+interface gigabitethernet 0/0
+ip address 10.0.0.2 255.255.255.252
+no shutdown
+exit
+
+interface gigabitethernet 0/1
+ip address 10.0.0.5 255.255.255.252
+no shutdown
+exit
+
+
+Step 6: Configure Router2 (Right)
+Click Router2 → CLI.
+enable
+configure terminal
+
+interface gigabitethernet 0/0
+ip address 10.0.0.6 255.255.255.252
+no shutdown
+exit
+
+interface gigabitethernet 0/1
+ip address 192.168.2.1 255.255.255.0
+no shutdown
+exit
+
+
+Step 7: Configure RIP on Router0
+enable
+configure terminal
+
+router rip
+version 2
+no auto-summary
+network 192.168.1.0
+network 10.0.0.0
+exit
+
+
+Step 8: Configure RIP on Router1
+enable
+configure terminal
+
+router rip
+version 2
+no auto-summary
+network 10.0.0.0
+exit
+
+
+Step 9: Configure RIP on Router2
+enable
+configure terminal
+
+router rip
+version 2
+no auto-summary
+network 10.0.0.0
+network 192.168.2.0
+exit
+
+
+Step 10: Verify routing
+On Router0 CLI, enter:
+do show ip route
+
+
+Look for:
+- C – Connected routes
+- L – Local routes
+- R – RIP learned routes
+To check RIP configuration:
+do show ip protocols
+
+
+Step 11: Test connectivity
+Click PC0 → Desktop → Command Prompt.
+
+Enter:
+ping 192.168.2.10
+
+
+Expected output
+Reply from 192.168.2.10
+Reply from 192.168.2.10
+Reply from 192.168.2.10
+Reply from 192.168.2.10
+
+Packets: Sent = 4
+Received = 4
+Lost = 0
+
+
+Step 12: Save the file
+Go to File → Save As.
+
+Filename: Assignment_9_RIP.pkt
